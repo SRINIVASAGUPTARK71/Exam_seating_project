@@ -1,0 +1,1585 @@
+ScreenManager:
+    LoginScreen:
+        name: "login"
+    ForgotPasswordScreen:
+        name:"forgot"
+    RegisterScreen:
+        name: "register"
+    HomeScreen:
+        name: "home"
+    StudentHomeScreen:
+        name: "student_home"
+    TeacherHomeScreen:
+        name: "teacher_home"
+    NonTeachingHomeScreen:
+        name: "non_teaching_home"
+
+
+
+<ForgotPasswordScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: 'Forgot Password'
+            font_size: '24sp'
+            bold: True
+            size_hint_y: None
+            height: 50
+
+        TextInput:
+            id: fp_user_id
+            hint_text: 'User ID'
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        TextInput:
+            id: fp_new_password
+            hint_text: 'New Password'
+            password: True
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        TextInput:
+            id: fp_confirm_password
+            hint_text: 'Re-enter Password'
+            password: True
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        Button:
+            text: 'Reset Password'
+            size_hint_y: None
+            height: 50
+            on_release: root.reset_password()
+
+        Button:
+            text: 'Back to Login'
+            size_hint_y: None
+            height: 50
+            on_release: root.go_to_login()
+
+        Widget:
+
+<RegisterScreen>:
+    # Main FloatLayout to hold the background image and the registration card
+    FloatLayout:
+        # Background Image
+        Image:
+            source: 'img.png' # <<<<<<<<<<<<<<<< Your image file here
+            allow_stretch: True
+            keep_ratio: False
+            pos: self.pos
+            size: self.size
+            # Add a slight dark overlay to make the card stand out more
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.3 # Dark overlay
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # Card Container: Centered, Large, Rounded (The "Frosted Glass" effect)
+        FloatLayout:
+            size_hint: 0.85, 0.9  # Responsive sizing for the card
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            # Frosted Card Visuals
+            canvas.before:
+                # Semi-transparent dark background (Frosted effect mimic)
+                Color:
+                    rgba: 0.1, 0.1, 0.1, 0.7 # Darker and more opaque for better contrast
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [30] # Large rounded corners
+
+            BoxLayout:
+                orientation: "vertical"
+                padding: 40
+                spacing: 25
+
+                # Placeholder User Icon (Large white silhouette)
+                Label:
+                    # Using a generic unicode character for a large user silhouette effect
+                    text: "WELCOME TO EXAM SEATING  APP"
+                    font_name: 'DejaVuSans' # Standard Kivy font supporting unicode
+                    font_size: 28
+                    size_hint_y: None
+                    height: 150
+                    padding: [100, 0, 0, 0]
+                    color: 1, 1, 1, 0.9 # Slightly more opaque
+
+                # Title
+                Label:
+                    text: "CREATE ACCOUNT"
+                    font_size: 24
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: None
+                    padding: [100, 0, 0, 0]
+                    height: 40
+
+                # --- User ID Field ---
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 45
+
+                    Label: # Icon placeholder (using generic text 'I' for ID)
+                        text: ''
+                        font_size: 20
+                        size_hint_x: 0.1
+                        color: 1, 1, 1, 0.8 # Slightly more opaque
+
+                    TextInput:
+                        id: reg_user_id
+                        hint_text: "User ID (Student / Teacher / Staff / Admin)"
+                        hint_text_color: 0.7, 0.7, 0.7, 1 # Lighter hint text for contrast
+                        foreground_color: 1, 1, 1, 1
+                        multiline: False
+                        padding: [0, 12, 0, 12]
+                        background_color: 0, 0, 0, 0 # Transparent background
+                        cursor_color: 1, 1, 1, 1
+                        # Custom Underline
+                        canvas.after:
+                            Color:
+                                rgba: 1, 1, 1, 0.5 # White line, slightly more opaque
+                            Line:
+                                points: self.x, self.y, self.right, self.y
+                                width: 1.5
+
+                # --- Role Spinner ---
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 45
+                    background_color: 0.3, 0.3, 0.3, 0.6
+
+                    Label: # Icon placeholder (R for Role)
+                        text: ''
+                        font_size: 20
+                        size_hint_x: 0.1
+                        color: 1, 1, 1, 0.8 # Slightly more opaque
+
+                    Spinner:
+                        id: role_spinner
+                        text: "Select your Role"
+                        values: ["Student", "Teacher", "Non-Teaching Staff"]
+                        size_hint_y: None
+                        height: 45
+                        background_color: 0.3, 0.3, 0.3, 0.6 # Darker semi-transparent
+                        color: 1, 1, 1, 1
+                        canvas.after:
+                            Color:
+                                rgba: 1, 1, 1, 0.5 # White line, slightly more opaque
+                            Line:
+                                points: self.x, self.y, self.right, self.y
+                                width: 1.5
+
+                # --- Password Field ---
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 45
+
+                    Label: # Icon placeholder (Lock symbol)
+                        # Placeholder for a 'lock' icon (requires a font with that glyph)
+                        font_name: 'Roboto' # Use a common font for a better chance of displaying
+                        font_size: 20
+                        size_hint_x: 0.1
+                        color: 1, 1, 1, 0.8 # Slightly more opaque
+
+                    TextInput:
+                        id: reg_password
+                        hint_text: "Password"
+                        hint_text_color: 0.7, 0.7, 0.7, 1
+                        foreground_color: 1, 1, 1, 1
+                        password: True
+                        multiline: False
+                        padding: [0, 12, 0, 12]
+                        background_color: 0, 0, 0, 0
+                        cursor_color: 1, 1, 1, 1
+                        canvas.after:
+                            Color:
+                                rgba: 1, 1, 1, 0.5
+                            Line:
+                                points: self.x, self.y, self.right, self.y
+                                width: 1.5
+
+                # --- Confirm Password Field ---
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 45
+
+                    Label: # Icon placeholder (Lock symbol)
+
+                        font_name: 'Roboto'
+                        font_size: 20
+                        size_hint_x: 0.1
+                        color: 1, 1, 1, 0.8
+
+                    TextInput:
+                        id: reg_confirm_password
+                        hint_text: "Confirm Password"
+                        hint_text_color: 0.7, 0.7, 0.7, 1
+                        foreground_color: 1, 1, 1, 1
+                        password: True
+                        multiline: False
+                        padding: [0, 12, 0, 12]
+                        background_color: 0, 0, 0, 0
+                        cursor_color: 1, 1, 1, 1
+                        canvas.after:
+                            Color:
+                                rgba: 1, 1, 1, 0.5
+                            Line:
+                                points: self.x, self.y, self.right, self.y
+                                width: 1.5
+
+                # Spacer
+                BoxLayout:
+                    size_hint_y: None
+                    height: 10
+
+                # --- Primary Action Button Container (For Centering) ---
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 55
+                    padding: [150, 0, 0, 0]
+
+
+                    # Left Spacer (15% of container width)
+                    Widget:
+                        size_hint_x: 0.15
+
+                    Button:
+                        text: "REGISTER"
+                        size_hint_x: 0.7 # Button takes 70% of container width
+                        height: 100
+                        bold: True
+                        font_size: 18
+                        color: 1, 1, 1, 1
+                        on_release: root.register_user()
+                        background_color: 0, 0, 0, 0
+                        background_normal: ''
+                        canvas.before:
+                            # Blue/Purple Gradient for Button
+                            Color:
+                                rgba: 0.4, 0.1, 0.8, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [10]
+
+                    # Right Spacer (15% of container width)
+                    Widget:
+                        size_hint_x: 0.15
+
+                # --- Secondary Action Button (Back to Login) ---
+                Button:
+                    text: "[color=dddddd]Already have an account? [b]Login here.[/b][/color]" # Lighter link color
+                    markup: True
+                    size_hint_y: None
+                    height: 40
+                    font_size: 20
+                    padding: [150, 0, 0, 0]
+                    color: 1, 1, 1, 0.7
+                    background_color: 0, 0, 0, 0 # Transparent background
+                    background_normal: ''
+                    on_release: root.go_to_login()
+
+<LoginScreen>:
+    name: 'login'
+    # Main FloatLayout to hold the background image and the login card
+    FloatLayout:
+        # Background Image (Same as Register Screen)
+        Image:
+            source: 'img.png'
+            allow_stretch: True
+            keep_ratio: False
+            pos: self.pos
+            size: self.size
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.3 # Dark overlay
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # Card Container: Centered, Large, Rounded (The "Frosted Glass" effect)
+        FloatLayout:
+            size_hint: 0.85, 0.7 # Responsive sizing for the card (slightly smaller than register)
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            # Frosted Card Visuals
+            canvas.before:
+                # Semi-transparent dark background (Frosted effect mimic)
+                Color:
+                    rgba: 0.1, 0.1, 0.1, 0.7 # Darker and more opaque for better contrast
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [30] # Large rounded corners
+
+            BoxLayout:
+                orientation: "vertical"
+                padding: 150
+                spacing: 25
+
+
+                # Title
+                Label:
+                    text: "WELCOME TO THE EXAM SEATING APP"
+                    font_size: 24
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: None
+                    height: 40
+                    halign: 'center'
+
+                # --- Username Field ---
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 45
+
+                    Label: # Icon placeholder (using generic text 'U' for User)
+                        text: ' '
+                        font_size: 20
+                        size_hint_x: 0.1
+                        color: 1, 1, 1, 0.8
+
+                    TextInput:
+                        id: username
+                        hint_text: "Enter userid"
+                        hint_text_color: 0.7, 0.7, 0.7, 1
+                        foreground_color: 1, 1, 1, 1
+                        multiline: False
+                        padding: [0, 12, 0, 12]
+                        background_color: 0, 0, 0, 0
+                        cursor_color: 1, 1, 1, 1
+                        canvas.after:
+                            Color:
+                                rgba: 1, 1, 1, 0.5
+                            Line:
+                                points: self.x, self.y, self.right, self.y
+                                width: 1.5
+
+                # --- Password Field ---
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 45
+
+                    Label: # Icon placeholder (Lock symbol)
+                        text: ''
+                        font_name: 'Roboto'
+                        font_size: 20
+                        size_hint_x: 0.1
+                        color: 1, 1, 1, 0.8
+
+                    TextInput:
+                        id: password
+                        hint_text: "Enter password"
+                        hint_text_color: 0.7, 0.7, 0.7, 1
+                        foreground_color: 1, 1, 1, 1
+                        password: True
+                        multiline: False
+                        padding: [0, 12, 0, 12]
+                        background_color: 0, 0, 0, 0
+                        cursor_color: 1, 1, 1, 1
+                        canvas.after:
+                            Color:
+                                rgba: 1, 1, 1, 0.5
+                            Line:
+                                points: self.x, self.y, self.right, self.y
+                                width: 1.5
+
+                # Negative Spacer to reduce the 25 unit spacing to 10 units
+                Widget:
+                    size_hint_y: None
+                    height: 10 # <-- NEW NEGATIVE SPACER
+
+
+                # --- Primary Action Button Container (For Centering) ---
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: 55
+                    padding: [130, 0, 0, 0]
+                    Widget:
+                        size_hint_x: 0.15
+
+                    Button:
+                        text: "LOGIN"
+                        size_hint_x: 0.7
+                        height: 55
+                        bold: True
+                        font_size: 18
+                        color: 1, 1, 1, 1
+                        on_release: root.validate_login(self)
+                        background_color: 1, 0.6, 0, 1
+                        background_normal: ''
+                        canvas.before:
+                            # Blue/Purple Gradient for Button (Matching Register button)
+                            Color:
+                                rgba: 0.4, 0.1, 0.8, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [20]
+                    Widget:
+                        size_hint_x: 0.15
+
+                # --- Secondary Action Button (Register) ---
+                Button:
+                    text: "[color=dddddd]New User? [b]Register Here[/b][/color]"
+                    markup: True
+                    size_hint_y: None
+                    height: 40
+                    padding:[120,0,0,0]
+                    font_size: 22
+                    color: 1, 1, 1, 0.7
+                    background_color: 0, 0, 0, 0
+                    background_normal: ''
+                    on_release: root.go_to_register()
+
+# homescreen.kv (Updated Button Colors)
+
+<HomeScreen>:
+    # 1. CLASSROOM BACKGROUND IMAGE AND DARK OVERLAY
+    canvas.before:
+        # NOTE: Ensure 'img.jpg' is available.
+        Rectangle:
+            source: 'img.png'
+            pos: self.pos
+            size: self.size
+        # Dark Overlay for Contrast
+        Color:
+            rgba: 0, 0, 0, 0.4  # Semi-transparent dark overlay
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+
+        # --- TOP HEADER ---
+        BoxLayout:
+            size_hint_y: None
+            height: 60
+            padding: 20
+            spacing: 15
+
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1 # Keep the header white for separation
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                Color:
+                    rgba: 0.2, 0.2, 0.2, 1
+                Line:
+                    points: self.x, self.y, self.x + self.width, self.y
+                    width: 1
+
+            Label:
+                text: "Exam Seating System"
+                font_size: 20
+                bold: True
+                color: 0.2, 0.4, 0.7, 1
+                font_size:20
+
+            Widget:
+                size_hint_x: 1
+
+            # NEW RESET BUTTON HERE
+            Button:
+                text: "RESET"
+                size_hint_x: None
+                width: 100
+                height: 40
+                bold: True
+                font_size: 14
+                color: 1, 1, 1, 1
+                on_release: root.show_reset_options()
+
+                canvas.before:
+                    Color:
+                        rgba: 0.7, 0.2, 0.8, 1 # CHANGED: Bright Purple
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [6]
+
+            Button:
+                text: "LOGOUT"
+                size_hint_x: None
+                width: 120
+                height: 40
+                bold: True
+                font_size: 14
+                color: 1, 1, 1, 1
+                on_release: root.logout()
+
+                canvas.before:
+                    Color:
+                        rgba: 0.8, 0.2, 0.2, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [6]
+
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 15
+                padding: 15
+
+                # Section 1: Upload Data (Students, Teachers, Non-Teaching)
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: 180
+                    padding: 15
+                    spacing: 10
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.15, 0.15, 0.9  # Dark, Semi-Transparent Background
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8]
+
+                    Label:
+                        text: "Upload Data"
+                        font_size: 20
+                        bold: True
+                        color: 1, 1, 1, 1  # White Text
+                        size_hint_y: None
+                        height: 25
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 50
+                        spacing: 10
+
+
+                        Button:
+                            text: "Upload Student Data"
+                            size_hint_x: 1
+                            height: 45
+                            bold: True
+                            font_size: 20
+                            on_release: root.open_file_chooser_students(self)
+                            background_color: 1, 0.6, 0, 1
+                            background_normal: ''
+
+                            canvas.before:
+                                Color:
+                                    rgba: 0.4, 0.7, 0.9, 1 # CHANGED: Lighter Blue
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [20]
+
+                        Button:
+                            text: "Upload Teacher Data"
+                            size_hint_x: 1
+                            height: 45
+                            bold: True
+                            font_size: 20
+                            on_release:root.open_file_chooser_teachers(self)
+                            background_color: 1, 0.6, 0, 1
+                            background_normal: ''
+
+                            canvas.before:
+                                Color:
+                                    rgba: 0.4, 0.7, 0.9, 1 # CHANGED: Lighter Blue
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [20]
+
+                        Button:
+                            text: "Upload Non-Teaching Data"
+                            size_hint_x: 1
+                            height: 45
+                            bold: True
+                            font_size: 20
+                            on_release: root.open_file_chooser_non_teaching(self)
+                            background_color: 1, 0.6, 0, 1
+                            background_normal: ''
+
+                            canvas.before:
+                                Color:
+                                    rgba: 0.4, 0.7, 0.9, 1 # CHANGED: Lighter Blue
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [20]
+
+
+                # Section 2: Exam Details
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: 380
+                    padding: 15
+                    spacing: 10
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.15, 0.15, 0.9  # Dark, Semi-Transparent Background
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8]
+
+                    Label:
+                        text: "Exam Details"
+                        font_size: 20
+                        bold: True
+                        color: 1, 1, 1, 1 # White Text
+                        size_hint_y: None
+                        height: 25
+
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: None
+                        height: 300
+                        spacing: 10
+
+                        BoxLayout:
+                            size_hint_y: None
+                            height: 40
+                            spacing: 10
+
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 3
+
+                                Label:
+                                    text: "Semester"
+                                    font_size: 18
+                                    color: 1,1,1,1 # Light Label Text
+                                    size_hint_y: None
+                                    height: 12
+
+                                TextInput:
+                                    id: sem_input
+                                    hint_text: "Semester"
+                                    hint_text_color: 1,1,1,1
+                                    color: 1, 1, 1, 1 # White Input Text
+                                    background_color: 0.25, 0.25, 0.25, 1 # Darker Input Field
+                                    multiline: False
+                                    padding: [8, 6]
+                                    size_hint_y: None
+                                    height: 35
+                                Widget:
+                                    size_hint_y: None
+                                    height: 10
+
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 3
+
+                                Label:
+                                    text: "Branch"
+                                    font_size: 18
+                                    color: 1, 1, 1, 1
+                                    color: 1,1,1,1 # Light Label Text
+                                    size_hint_y: None
+                                    height: 18
+
+                                TextInput:
+                                    id: branch_input
+                                    hint_text: "Branch"
+                                    hint_text_color:1,1,1,1
+                                    foreground_color: 1, 1, 1, 1
+                                    background_color: 0.25, 0.25, 0.25, 1 # Darker Input Field
+                                    multiline: False
+                                    padding: [8, 6]
+                                    size_hint_y: None
+                                    height: 35
+
+                                Widget:
+                                    size_hint_y: None
+                                    height: 10
+
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 3
+
+                                Label:
+                                    text: "Subject"
+                                    font_size: 12
+                                    color: 1,1,1,1 # Light Label Text
+                                    size_hint_y: None
+                                    height: 12
+
+                                TextInput:
+                                    id: subject_input
+                                    hint_text: "Subject"
+                                    hint_text_color: 1,1,1,1
+                                    foreground_color: 1, 1, 1, 1 # White Input Text
+                                    background_color: 0.25, 0.25, 0.25, 1 # Darker Input Field
+                                    multiline: False
+                                    padding: [8, 6]
+                                    size_hint_y: None
+                                    height: 35
+                                Widget:
+                                    size_hint_y: None
+                                    height: 10
+
+                        BoxLayout:
+                            size_hint_y: None
+                            height: 40
+                            spacing: 10
+
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 3
+
+                                Label:
+                                    text: "Subject Code"
+                                    font_size: 18
+                                    color:1,1,1,1 # Light Label Text
+                                    size_hint_y: None
+                                    height: 12
+
+                                TextInput:
+                                    id: subject_code_input
+                                    hint_text: "Code"
+                                    hint_text_color: 1,1,1,1
+                                    foreground_color: 1, 1, 1, 1 # White Input Text
+                                    background_color: 0.25, 0.25, 0.25, 1 # Darker Input Field
+                                    multiline: False
+                                    padding: [8, 6]
+                                    size_hint_y: None
+                                    height: 35
+
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 3
+
+                                Label:
+                                    text: "Date"
+                                    font_size: 18
+                                    color:1,1,1,1 # Light Label Text
+                                    size_hint_y: None
+                                    height: 12
+
+                                TextInput:
+                                    id: date_input
+                                    hint_text: "DD-MM-YYYY"
+                                    hint_text_color:1,1,1,1
+                                    foreground_color: 1, 1, 1, 1 # White Input Text
+                                    background_color:0.25, 0.25, 0.25, 1 # Darker Input Field
+                                    multiline: False
+                                    padding: [8, 6]
+                                    size_hint_y: None
+                                    height: 35
+
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 3
+
+                                Label:
+                                    text: "Time"
+                                    font_size: 18
+                                    color:1,1,1,1 # Light Label Text
+                                    size_hint_y: None
+                                    height: 12
+
+                                TextInput:
+                                    id: time_input
+                                    hint_text: "Time"
+                                    hint_text_color:1,1,1,1
+                                    foreground_color: 1, 1, 1, 1 # White Input Text
+                                    background_color: 0.25, 0.25, 0.25, 1 # Darker Input Field
+                                    multiline: False
+                                    padding: [8, 6]
+                                    size_hint_y: None
+                                    height: 35
+
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 3
+
+                                Label:
+                                    text: "Year"
+                                    font_size: 18
+                                    color:1,1,1,1 # Light Label Text
+                                    size_hint_y: None
+                                    height: 12
+
+                                TextInput:
+                                    id: year_input
+                                    hint_text: "Year"
+                                    hint_text_color:1,1,1,1
+                                    foreground_color: 1, 1, 1, 1 # White Input Text
+                                    background_color: 0.25, 0.25, 0.25, 1 # Darker Input Field
+                                    multiline: False
+                                    padding: [8, 6]
+                                    size_hint_y: None
+                                    height: 35
+
+                    Button:
+                        text: "Add Exam Details"
+                        size_hint_y: None
+                        height: 45
+                        bold: True
+                        background_color:255, 0, 0, 0.5
+                        on_release: root.add_exam_details()
+
+                        canvas.before:
+                            Color:
+                                rgba: 0.4, 0.9, 0.8, 1 # CHANGED: Cyan/Aqua
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [6]
+
+                # Section 3: Room Management
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: 260
+                    padding: 15
+                    spacing: 10
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.15, 0.15, 0.9 # Dark, Semi-Transparent Background
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8]
+
+                    Label:
+                        text: "Room Management"
+                        font_size: 20
+                        bold: True
+                        color: 1, 1, 1, 1 # White Text
+                        size_hint_y: None
+                        height: 25
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 40
+                        spacing: 10
+
+                        BoxLayout:
+                            orientation: "vertical"
+                            spacing: 3
+
+                            Label:
+                                text: "Room Number"
+                                font_size: 18
+                                color: 1,1,1,1 # Light Label Text
+                                size_hint_y: None
+                                height: 12
+
+                            TextInput:
+                                id: room_input
+                                hint_text: "Room No."
+                                hint_text_color: 1,1,1,1
+                                foreground_color: 1, 1, 1, 1 # White Input Text
+                                background_color: 0.25, 0.25, 0.25, 1 # Darker Input Field
+                                multiline: False
+                                padding: [8, 6]
+                                size_hint_y: None
+                                height: 35
+
+                        BoxLayout:
+                            orientation: "vertical"
+                            spacing: 3
+
+                            Label:
+                                text: "Number of Benches"
+                                font_size: 18
+                                color:1,1,1,1 # Light Label Text
+                                size_hint_y: None
+                                height: 12
+
+                            TextInput:
+                                id: bench_input
+                                hint_text: "Benches"
+                                hint_text_color:1,1,1,1
+                                foreground_color: 1, 1, 1, 1 # White Input Text
+                                background_color: 0.25, 0.25, 0.25, 1 # Darker Input Field
+                                input_filter: "int"
+                                multiline: False
+                                padding: [8, 6]
+                                size_hint_y: None
+                                height: 35
+
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: None
+                        height: 110
+                        spacing: 3
+
+                        Label:
+                            text: "Room Details"
+                            font_size: 18
+                            color:1,1,1,1 # Light Label Text
+                            size_hint_y: None
+                            height: 12
+
+                        TextInput:
+                            id: room_details_input
+                            hint_text: "Enter room details (e.g., Floor, Building, Special features)"
+                            hint_text_color:1,1,1,1
+                            foreground_color: 1, 1, 1, 1 # White Input Text
+                            background_color: 0.25, 0.25, 0.25, 1 # Darker Input Field
+                            multiline: True
+                            padding: [8, 6]
+                            size_hint_y: None
+                            height: 90
+
+                    Button:
+                        text: "Add Room"
+                        size_hint_y: None
+                        height: 45
+                        background_color:255, 0, 0, 0.5
+                        bold: True
+
+                        on_release: root.add_room()
+
+                        canvas.before:
+                            Color:
+                                rgba: 0.8, 0.9, 0.4, 1 # CHANGED: Lime Green
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [6]
+
+                # Section 4: Generate Exam Seating
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: 240
+                    padding: 15
+                    spacing: 10
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.15, 0.15, 0.9 # Dark, Semi-Transparent Background
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8]
+
+                    Label:
+                        text: "Generate Exam Seating & PDF"
+                        font_size: 20
+                        bold: True
+                        color: 1, 1, 1, 1 # White Text
+                        size_hint_y: None
+                        height: 25
+
+                    Button:
+                        text: "Generate Exam Seating & Export PDF"
+                        size_hint_y: None
+                        height: 50
+                        bold: True
+                        font_size: 20
+                        background_color:255, 0, 0, 0.5
+                        on_release: root.assign_seats()
+
+                        canvas.before:
+                            Color:
+                                rgba: 0.3, 0.8, 0.5, 1 # CHANGED: Medium Green
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [6]
+
+                    Label:
+                        id: status_label
+                        text: "Status: Ready"
+                        size_hint_y: None
+                        height: 35
+                        color: 0.4, 0.8, 0.4, 1 # Light Green Status
+                        text_size: self.width, None
+                        font_size: 20
+
+                    Button:
+                        text: "View Teaching Staff"
+                        size_hint_y: None
+                        height: 40
+                        bold: True
+                        font_size: 14
+                        background_color:255, 0, 0, 0.5
+                        on_release: root.view_teaching_staff()
+
+                        canvas.before:
+                            Color:
+                                rgba: 0.4, 0.5, 0.7, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [6]
+
+                    Button:
+                        text: "View Non-Teaching Staff"
+                        size_hint_y: None
+                        height: 40
+                        bold: True
+                        background_color:255, 0, 0, 0.5
+                        font_size: 14
+                        on_release: root.view_non_teaching_staff()
+
+                        canvas.before:
+                            Color:
+                                rgba: 0.7, 0.5, 0.2, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [6]
+
+                # Section 5: Generate Internal Seating
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: 240
+                    padding: 15
+                    spacing: 10
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.15, 0.15, 0.9 # Dark, Semi-Transparent Background
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8]
+
+                    Label:
+                        text: "Generate Internal Seating & PDF"
+                        font_size: 20
+                        bold: True
+                        color: 1, 1, 1, 1 # White Text
+                        size_hint_y: None
+                        height: 25
+
+                    Button:
+                        text: "Generate Internal Seating & Export PDF"
+                        size_hint_y: None
+                        height: 50
+                        bold: True
+                        background_color:0.9, 0.6, 0.3, 1
+                        font_size: 20
+                        on_release: root.assign_internal_seats()
+
+                        canvas.before:
+                            Color:
+                                rgba: 0.9, 0.5, 0.1, 1 # CHANGED: Darker Orange
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [6]
+
+                    Label:
+                        id: internal_status_label
+                        text: "Status: Ready"
+                        size_hint_y: None
+                        height: 35
+                        color: 0.9, 0.5, 0.2, 1 # Light Orange Status
+                        text_size: self.width, None
+                        font_size: 20
+
+                    Button:
+                        text: "View Teaching Staff"
+                        size_hint_y: None
+                        height: 40
+                        bold: True
+                        background_color:0.9, 0.6, 0.3, 1
+                        font_size: 14
+                        on_release: root.view_internal_teaching_staff()
+
+                        canvas.before:
+                            Color:
+                                rgba: 0.7, 0.4, 0.3, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [6]
+
+                    Button:
+                        text: "View Non-Teaching Staff"
+                        size_hint_y: None
+                        height: 40
+                        background_color:0.9, 0.6, 0.3, 1
+                        bold: True
+                        font_size: 14
+                        on_release: root.view_internal_non_teaching_staff()
+
+                        canvas.before:
+                            Color:
+                                rgba: 0.7, 0.5, 0.3, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [6]
+
+                # Section 6: Seating Preview
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: 400
+                    padding: 15
+                    spacing: 10
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.15, 0.15, 0.9 # Dark, Semi-Transparent Background
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [8]
+
+                    Label:
+                        text: "Note"
+                        font_size: 20
+                        bold: True
+                        color: 1, 1, 1, 1 # White Text
+                        size_hint_y: None
+                        height: 25
+                    Label:
+                        text: "Student CSV must include 'REGISTER ID'. \nTeacher CSV must include 'TEACHER ID' Date,Time,Status\n Non-teaching CSV must include ID'S,Date,Time.\n After student file upload Enter Exam deatils data"
+                        font_size: 18
+                        bold: True
+                        color: 1,1,1,1 # Red color for warning/note
+                        size_hint_y: None
+                        height: 100
+
+                    ScrollView:
+                        do_scroll_x: False
+                        do_scroll_y: True
+
+                        GridLayout:
+                            id: csv_grid
+                            cols: 2
+                            size_hint_y: None
+                            height: self.minimum_height
+                            spacing: 5
+                            padding: 5
+
+<StudentHomeScreen>:
+    name: 'teacher_home'
+
+    # Main FloatLayout to hold the background image and the dashboard card
+    FloatLayout:
+        # Background Image (Consistent Look)
+        Image:
+            source: 'img.png'
+            allow_stretch: True
+            keep_ratio: False
+            pos: self.pos
+            size: self.size
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.3 # Dark overlay
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # Card Container: Centered, Large, Rounded (The "Frosted Glass" effect)
+        FloatLayout:
+            size_hint: 0.85, 0.8 # Responsive sizing for the card
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            # Frosted Card Visuals
+            canvas.before:
+                # Semi-transparent dark background (Frosted effect mimic)
+                Color:
+                    rgba: 0.1, 0.1, 0.1, 0.7 # Darker and more opaque for better contrast
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [30] # Large rounded corners
+
+            # 1. Dashboard Content (BoxLayout for vertical flow)
+            BoxLayout:
+                orientation: 'vertical'
+                padding: [40, 80, 40, 40] # Increased top padding to accommodate Logout button
+                spacing: 25
+
+                Label:
+                    text: 'HI,STUDENTS WELCOME'
+                    font_size: '30sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: None
+                    height: 50
+
+                Label:
+                    id: welcome_label
+                    text: 'Welcome! (Loading User...)'
+                    font_size: '16sp'
+                    color: 0.7, 0.7, 0.7, 1
+                    size_hint_y: None
+                    height: 30
+                    text_size: self.size
+                    halign: 'center'
+
+                # --- View Exam Duty Button (Gradient Style) ---
+                Button:
+                    text: 'View Exam Seating'
+                    size_hint: .5,.5
+                    bold: True
+                    font_size: 18
+                    on_release: root.view_exam_seating()
+                    background_color: 0, 0, 0, 0
+                    background_normal: ''
+                    pos_hint:{"center_x":.5,"center_y":.5}
+                    canvas.before:
+                        # Deep Purple (Left side of gradient)
+                        Color:
+                            rgba: 0.5, 0.2, 0.8, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.width * 0.5, self.height
+                            radius: [10, 0, 0, 10]
+                        # Vibrant Pink (Right side of gradient)
+                        Color:
+                            rgba: 1, 0.2, 0.6, 1
+                        RoundedRectangle:
+                            pos: self.x + self.width * 0.5, self.y
+                            size: self.width * 0.5, self.height
+                            radius: [0, 10, 10, 0]
+
+
+                # --- View Internal Duty Button (Gradient Style) ---
+                Button:
+                    text: 'View Internal Seating'
+                    size_hint: .5,.5
+                    height: 60
+                    bold: True
+                    pos_hint:{"center_x":.5,"center_y":.5}
+                    font_size: 18
+                    on_release: root.view_internal_seating()
+                    background_color: 0, 0, 0, 0
+                    background_normal: ''
+                    canvas.before:
+                        # Deep Purple (Left side of gradient)
+                        Color:
+                            rgba: 0.5, 0.2, 0.8, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.width * 0.5, self.height
+                            radius: [10, 0, 0, 10]
+                        # Vibrant Pink (Right side of gradient)
+                        Color:
+                            rgba: 1, 0.2, 0.6, 1
+                        RoundedRectangle:
+                            pos: self.x + self.width * 0.5, self.y
+                            size: self.width * 0.5, self.height
+                            radius: [0, 10, 10, 0]
+
+                # Flexible space to push the content up slightly
+                Widget:
+
+            # 2. Logout Button (Absolute Position in top right of the card)
+            Button:
+                text: 'Logout'
+                size_hint: None, None
+                size: 100, 40 # Fixed size for the corner button
+                # Position in the top right corner (relative to its parent FloatLayout)
+                pos_hint: {'right': 0.95, 'top': 0.95}
+                font_size: 14
+                on_release: root.logout()
+                background_color: 0, 0, 0, 0
+                background_normal: ''
+                canvas.before:
+                    # Subtle Red for logout action
+                    Color:
+                        rgba: 0.8, 0.3, 0.3, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [10]
+
+<TeacherHomeScreen>:
+    name: 'teacher_home'
+
+    # Main FloatLayout to hold the background image and the dashboard card
+    FloatLayout:
+        # Background Image (Consistent Look)
+        Image:
+            source: 'img.png'
+            allow_stretch: True
+            keep_ratio: False
+            pos: self.pos
+            size: self.size
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.3 # Dark overlay
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # Card Container: Centered, Large, Rounded (The "Frosted Glass" effect)
+        FloatLayout:
+            size_hint: 0.85, 0.8 # Responsive sizing for the card
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            # Frosted Card Visuals
+            canvas.before:
+                # Semi-transparent dark background (Frosted effect mimic)
+                Color:
+                    rgba: 0.1, 0.1, 0.1, 0.7 # Darker and more opaque for better contrast
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [30] # Large rounded corners
+
+            # 1. Dashboard Content (BoxLayout for vertical flow)
+            BoxLayout:
+                orientation: 'vertical'
+                padding: [40, 80, 40, 40] # Increased top padding to accommodate Logout button
+                spacing: 25
+
+                Label:
+                    text: 'Teacher Dashboard'
+                    font_size: '30sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: None
+                    height: 50
+
+                Label:
+                    id: welcome_label
+                    text: 'Welcome! (Loading User...)'
+                    font_size: '16sp'
+                    color: 0.7, 0.7, 0.7, 1
+                    size_hint_y: None
+                    height: 30
+                    text_size: self.size
+                    halign: 'center'
+
+                # --- View Exam Duty Button (Gradient Style) ---
+                Button:
+                    text: 'View Exam Duty'
+                    size_hint: .5,.5
+                    bold: True
+                    font_size: 18
+                    on_release: root.view_exam_duty()
+                    background_color: 0, 0, 0, 0
+                    background_normal: ''
+                    pos_hint:{"center_x":.5,"center_y":.5}
+                    canvas.before:
+                        # Deep Purple (Left side of gradient)
+                        Color:
+                            rgba: 0.5, 0.2, 0.8, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.width * 0.5, self.height
+                            radius: [10, 0, 0, 10]
+                        # Vibrant Pink (Right side of gradient)
+                        Color:
+                            rgba: 1, 0.2, 0.6, 1
+                        RoundedRectangle:
+                            pos: self.x + self.width * 0.5, self.y
+                            size: self.width * 0.5, self.height
+                            radius: [0, 10, 10, 0]
+
+
+                # --- View Internal Duty Button (Gradient Style) ---
+                Button:
+                    text: 'View Internal Duty'
+                    size_hint: .5,.5
+                    height: 60
+                    bold: True
+                    pos_hint:{"center_x":.5,"center_y":.5}
+                    font_size: 18
+                    on_release: root.view_internal_duty()
+                    background_color: 0, 0, 0, 0
+                    background_normal: ''
+                    canvas.before:
+                        # Deep Purple (Left side of gradient)
+                        Color:
+                            rgba: 0.5, 0.2, 0.8, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.width * 0.5, self.height
+                            radius: [10, 0, 0, 10]
+                        # Vibrant Pink (Right side of gradient)
+                        Color:
+                            rgba: 1, 0.2, 0.6, 1
+                        RoundedRectangle:
+                            pos: self.x + self.width * 0.5, self.y
+                            size: self.width * 0.5, self.height
+                            radius: [0, 10, 10, 0]
+
+                # Flexible space to push the content up slightly
+                Widget:
+
+            # 2. Logout Button (Absolute Position in top right of the card)
+            Button:
+                text: 'Logout'
+                size_hint: None, None
+                size: 100, 40 # Fixed size for the corner button
+                # Position in the top right corner (relative to its parent FloatLayout)
+                pos_hint: {'right': 0.95, 'top': 0.95}
+                font_size: 14
+                on_release: root.logout()
+                background_color: 0, 0, 0, 0
+                background_normal: ''
+                canvas.before:
+                    # Subtle Red for logout action
+                    Color:
+                        rgba: 0.8, 0.3, 0.3, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [10]
+<NonTeachingHomeScreen>:
+    name: 'teacher_home'
+
+    # Main FloatLayout to hold the background image and the dashboard card
+    FloatLayout:
+        # Background Image (Consistent Look)
+        Image:
+            source: 'img.png'
+            allow_stretch: True
+            keep_ratio: False
+            pos: self.pos
+            size: self.size
+            canvas.before:
+                Color:
+                    rgba: 0, 0, 0, 0.3 # Dark overlay
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # Card Container: Centered, Large, Rounded (The "Frosted Glass" effect)
+        FloatLayout:
+            size_hint: 0.85, 0.8 # Responsive sizing for the card
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            # Frosted Card Visuals
+            canvas.before:
+                # Semi-transparent dark background (Frosted effect mimic)
+                Color:
+                    rgba: 0.1, 0.1, 0.1, 0.7 # Darker and more opaque for better contrast
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [30] # Large rounded corners
+
+            # 1. Dashboard Content (BoxLayout for vertical flow)
+            BoxLayout:
+                orientation: 'vertical'
+                padding: [40, 80, 40, 40] # Increased top padding to accommodate Logout button
+                spacing: 25
+
+                Label:
+                    text: 'Non-Teaching Dashboard'
+                    font_size: '30sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: None
+                    height: 50
+
+                Label:
+                    id: welcome_label
+                    text: 'Welcome! (Loading User...)'
+                    font_size: '16sp'
+                    color: 0.7, 0.7, 0.7, 1
+                    size_hint_y: None
+                    height: 30
+                    text_size: self.size
+                    halign: 'center'
+
+                # --- View Exam Duty Button (Gradient Style) ---
+                Button:
+                    text: 'View Exam Duty'
+                    size_hint: .5,.5
+                    bold: True
+                    font_size: 18
+                    on_release: root.view_exam_duty()
+                    background_color: 0, 0, 0, 0
+                    background_normal: ''
+                    pos_hint:{"center_x":.5,"center_y":.5}
+                    canvas.before:
+                        # Deep Purple (Left side of gradient)
+                        Color:
+                            rgba: 0.5, 0.2, 0.8, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.width * 0.5, self.height
+                            radius: [10, 0, 0, 10]
+                        # Vibrant Pink (Right side of gradient)
+                        Color:
+                            rgba: 1, 0.2, 0.6, 1
+                        RoundedRectangle:
+                            pos: self.x + self.width * 0.5, self.y
+                            size: self.width * 0.5, self.height
+                            radius: [0, 10, 10, 0]
+
+
+                # --- View Internal Duty Button (Gradient Style) ---
+                Button:
+                    text: 'View Internal Duty'
+                    size_hint: .5,.5
+                    height: 60
+                    bold: True
+                    pos_hint:{"center_x":.5,"center_y":.5}
+                    font_size: 18
+                    on_release: root.view_internal_duty()
+                    background_color: 0, 0, 0, 0
+                    background_normal: ''
+                    canvas.before:
+                        # Deep Purple (Left side of gradient)
+                        Color:
+                            rgba: 0.5, 0.2, 0.8, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.width * 0.5, self.height
+                            radius: [10, 0, 0, 10]
+                        # Vibrant Pink (Right side of gradient)
+                        Color:
+                            rgba: 1, 0.2, 0.6, 1
+                        RoundedRectangle:
+                            pos: self.x + self.width * 0.5, self.y
+                            size: self.width * 0.5, self.height
+                            radius: [0, 10, 10, 0]
+
+                # Flexible space to push the content up slightly
+                Widget:
+
+            # 2. Logout Button (Absolute Position in top right of the card)
+            Button:
+                text: 'Logout'
+                size_hint: None, None
+                size: 100, 40 # Fixed size for the corner button
+                # Position in the top right corner (relative to its parent FloatLayout)
+                pos_hint: {'right': 0.95, 'top': 0.95}
+                font_size: 14
+                on_release: root.logout()
+                background_color: 0, 0, 0, 0
+                background_normal: ''
+                canvas.before:
+                    # Subtle Red for logout action
+                    Color:
+                        rgba: 0.8, 0.3, 0.3, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [10]
